@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101522" />
+  <title>Charlieshop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="site-shell">
+    <div class="announcement">✨ Promo pembukaan — Gratis ongkir untuk pesanan pertama di atas Rp10.000</div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="NOVA Market home"><span class="brand-mark">C</span><span>CHARLIE<span class="brand-light">MARKET</span></span></a>
+      <form class="search" id="searchForm"
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" placeholder="Cari produk, brand, atau kategori..." autocomplete="off" />
+        <button type="submit">Cari</button>
+      </form>
+      <nav class="top-actions">
+        <button class="icon-btn" id="wishlistNav" aria-label="Wishlist">♡<span class="nav-label">Favorit</span></button>
+        <button class="icon-btn cart-trigger" id="cartToggle" aria-label="Keranjang">♧<span class="nav-label">Keranjang</span><b id="cartCount">0</b></button>
+        <button class="login-btn" id="loginBtn">Masuk</button>
+      </nav>
+    </header>
+
+    <nav class="category-nav" aria-label="Kategori">
+      <a class="active" href="#home">Semua</a><a href="#products" data-filter="Elektronik">Elektronik</a><a href="#products" data-filter="Fashion">Fashion</a><a href="#products" data-filter="Rumah">Rumah & Living</a><a href="#products" data-filter="Olahraga">Olahraga</a><a href="#products" data-filter="Aksesoris">Aksesoris</a>
+    </nav>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <span class="eyebrow"><i></i> BELANJA DENGAN DIMENSI BARU</span>
+          <h1>Temukan yang<br><em>luar biasa.</em></h1>
+          <p>Kurasi produk pilihan, harga menarik, dan pengalaman belanja yang terasa lebih hidup.</p>
+          <div class="hero-actions"><a href="#products" class="primary-btn">Jelajahi produk <span>↗</span></a><a href="#featured" class="text-link">Lihat koleksi unggulan</a></div>
+          <div class="hero-stats"><div><strong>12k+</strong><small>Produk pilihan</small></div><div><strong>4.9/5</strong><small>Rating pelanggan</small></div><div><strong>24/7</strong><small>Dukungan</small></div></div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-glow"></div>
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="hero-product-card">
+            <div class="hero-product-top"><span>EDITOR'S PICK</span><span>01 / 03</span></div>
+            <div id="three-stage" aria-label="Visual produk 3D interaktif"></div>
+            <div class="hero-product-bottom"><div><small>FEATURED DROP</small><strong>Audio Sphere X</strong></div><span class="price-pill">Rp1.299K</span></div>
+          </div>
+          <div class="float-chip chip-one">✦ <span>Premium quality</span></div>
+          <div class="float-chip chip-two">↗ <span>Trending now</span></div>
+        </div>
+      </section>
+
+      <section class="trust-strip">
+        <div>◈ <span>Produk terkurasi</span></div><div>♧ <span>Pembayaran aman</span></div><div>↗ <span>Pengiriman cepat</span></div><div>♡ <span>Garansi pilihan</span></div>
+      </section>
+
+      <section class="section featured-section" id="featured">
+        <div class="section-heading"><div><span class="eyebrow">PILIHAN MINGGU INI</span><h2>Featured collection</h2></div><div class="carousel-controls"><button id="carouselPrev" aria-label="Sebelumnya">←</button><button id="carouselNext" aria-label="Berikutnya">→</button></div></div>
+        <div class="carousel-viewport">
+          <div class="carousel-3d" id="featuredCarousel">
+            <article class="feature-slide slide-a"><div class="feature-art art-headphones"></span></div><div class="feature-info"><small>TECH ESSENTIALS</small><h3>Sound, elevated.</h3><p>Audio untuk setiap momen.</p><a href="#products">Jelajahi <b>↗</b></a></div></article>
+            <article class="feature-slide slide-b"><div class="feature-art art-shoes"></div><div class="feature-info"><small>MOVE IN STYLE</small><h3>Everyday motion.</h3><p>Langkah nyaman, gaya maksimal.</p><a href="#products">Jelajahi <b>↗</b></a></div></article>
+            <article class="feature-slide slide-c"><div class="feature-art art-chair"></div><div class="feature-info"><small>HOME OBJECTS</small><h3>Make room for good.</h3><p>Detail kecil, suasana baru.</p><a href="#products">Jelajahi <b>↗</b></a></div></article>
+          </div>
+        </div>
+        <div class="carousel-dots" id="carouselDots"><button class="active" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div>
+      </section>
+
+      <section class="section products-section" id="products">
+        <div class="section-heading products-heading"><div><span class="eyebrow">DISCOVER YOUR NEXT FAVORITE</span><h2>Produk pilihan</h2><p class="section-subtitle">Temukan item yang cocok untuk gaya dan kebutuhanmu.</p></div>
+          <div class="product-tools"><select id="sortSelect" aria-label="Urutkan produk"><option value="featured">Paling relevan</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option><option value="rating">Rating tertinggi</option></select></div>
+        </div>
+        <div class="filter-row" id="filterRow"><button class="filter-chip active" data-filter="Semua">Semua produk</button><button class="filter-chip" data-filter="Elektronik">Elektronik</button><button class="filter-chip" data-filter="Fashion">Fashion</button><button class="filter-chip" data-filter="Rumah">Rumah</button><button class="filter-chip" data-filter="Olahraga">Olahraga</button><button class="filter-chip" data-filter="Aksesoris">Aksesoris</button></div>
+        <div class="product-grid" id="productGrid"></div>
+        <div class="empty-state" id="emptyState" hidden><span>⌕</span><h3>Produk tidak ditemukan</h3><p>Coba kata kunci atau kategori lainnya.</p></div>
+      </section>
+
+      <section class="newsletter">
+        <div><span class="eyebrow">STAY IN THE LOOP</span><h2>Jadilah yang pertama tahu.</h2><p>Dapatkan update produk baru dan penawaran spesial.</p></div>
+        <form id="newsletterForm"><input type="email" placeholder="Alamat email kamu" required><button class="primary-btn">Daftar <span>↗</span></button></form>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="brand" href="#"><span class="brand-mark">C</span><span>Charlie<span class="brand-light">Shop</span></span></a><p>Belanja pilihan. Pengalaman berbeda.</p><div class="footer-links"><a href="#home">Beranda</a><a href="#products">Produk</a><a href="#">Bantuan</a><a href="#">Kebijakan privasi</a></div><small>© 2026 CharlieShop. Demo marketplace — bukan toko transaksi nyata.</small></footer>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang belanja" aria-hidden="true">
+    <div class="drawer-head"><div><span class="eyebrow">YOUR BAG</span><h2>Keranjang</h2></div><button class="close-btn" id="closeCart" aria-label="Tutup">×</button></div>
+    <div class="cart-items" id="cartItems"><div class="cart-empty">Keranjangmu masih kosong.<br><span>Yuk temukan produk favoritmu.</span></div></div>
+    <div class="cart-footer"><div class="subtotal"><span>Subtotal</span><strong id="cartSubtotal">Rp0</strong></div><button class="primary-btn checkout-btn" id="checkoutBtn">Lanjut checkout <span>→</span></button><small>Simulasi UI. Checkout belum terhubung ke pembayaran.</small></div>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
